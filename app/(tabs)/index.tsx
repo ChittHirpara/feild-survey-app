@@ -8,6 +8,7 @@ import {
   View,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import { router } from "expo-router";
 
 const quickActions = [
   {
@@ -62,6 +63,10 @@ const recentSurveys = [
 ];
 
 export default function DashboardScreen() {
+  const handleStartSurvey = () => {
+    router.push("/explore");
+  };
+
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.content}>
@@ -114,6 +119,9 @@ export default function DashboardScreen() {
               key={item.title}
               style={styles.actionCard}
               activeOpacity={0.85}
+              onPress={
+                item.title === "Start Survey" ? handleStartSurvey : undefined
+              }
             >
               <View
                 style={[styles.iconBadge, { backgroundColor: item.bgColor }]}
